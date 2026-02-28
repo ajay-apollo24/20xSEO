@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SEO Agent — 20X Blueprint</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #050810;
+    --surface: #0d1120;
+    --surface2: #141828;
+    --border: rgba(99,120,255,0.15);
+    --accent: #4f6fff;
+    --accent2: #00e5b4;
+    --accent3: #ff4f7b;
+    --text: #e8eaf6;
+    --muted: #6b7280;
+    --glow: rgba(79,111,255,0.3);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* HEADER */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 60px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(79,111,255,0.12) 0%, transparent 70%);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%234f6fff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+
+  .tag {
+    display: inline-block;
+    background: rgba(79,111,255,0.1);
+    border: 1px solid rgba(79,111,255,0.3);
+    color: var(--accent);
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 100px;
+    margin-bottom: 24px;
+  }
+
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(3rem, 8vw, 7rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -2px;
+    margin-bottom: 8px;
+  }
+
+  h1 span.accent { color: var(--accent); }
+  h1 span.green { color: var(--accent2); }
+
+  .hero-sub {
+    font-size: clamp(1rem, 2vw, 1.3rem);
+    color: var(--muted);
+    max-width: 560px;
+    margin: 24px auto 48px;
+    font-weight: 300;
+  }
+
+  .multiplier {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(5rem, 15vw, 14rem);
+    font-weight: 800;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(79,111,255,0.2);
+    position: absolute;
+    bottom: -20px;
+    right: -10px;
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  /* NAV DOTS */
+  .nav-pills {
+    display: flex; gap: 12px; flex-wrap: wrap; justify-content: center;
+    position: relative; z-index: 2;
+  }
+
+  .nav-pill {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 10px 20px;
+    border-radius: 100px;
+    font-size: 13px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s;
+    font-family: 'DM Mono', monospace;
+  }
+  .nav-pill:hover { background: rgba(79,111,255,0.15); border-color: var(--accent); color: var(--accent); }
+
+  /* SECTIONS */
+  section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 80px 24px;
+  }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+  h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    font-weight: 800;
+    margin-bottom: 16px;
+    line-height: 1.1;
+  }
+
+  .section-desc { color: var(--muted); max-width: 600px; margin-bottom: 48px; font-size: 16px; }
+
+  /* ARCHITECTURE FLOW */
+  .flow {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    position: relative;
+  }
+
+  .flow::before {
+    content: '';
+    position: absolute;
+    left: 31px; top: 0; bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--accent), var(--accent2), var(--accent3));
+    opacity: 0.3;
+  }
+
+  .flow-item {
+    display: flex;
+    gap: 24px;
+    padding: 28px 0;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+
+  .flow-num {
+    width: 64px; height: 64px; flex-shrink: 0;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    color: var(--accent);
+    position: relative;
+    z-index: 1;
+    transition: all 0.3s;
+  }
+
+  .flow-item:hover .flow-num {
+    background: rgba(79,111,255,0.15);
+    border-color: var(--accent);
+    box-shadow: 0 0 30px var(--glow);
+  }
+
+  .flow-content { flex: 1; }
+
+  .flow-content h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .flow-content p { color: var(--muted); font-size: 14px; line-height: 1.6; }
+
+  .flow-tags {
+    display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px;
+  }
+
+  .chip {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    border: 1px solid;
+  }
+  .chip-blue { color: var(--accent); border-color: rgba(79,111,255,0.3); background: rgba(79,111,255,0.06); }
+  .chip-green { color: var(--accent2); border-color: rgba(0,229,180,0.3); background: rgba(0,229,180,0.06); }
+  .chip-red { color: var(--accent3); border-color: rgba(255,79,123,0.3); background: rgba(255,79,123,0.06); }
+
+  /* GRID CARDS */
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    transition: all 0.3s;
+    cursor: default;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .card:hover { border-color: rgba(79,111,255,0.3); transform: translateY(-2px); box-shadow: 0 20px 60px rgba(0,0,0,0.4); }
+  .card:hover::before { opacity: 1; }
+
+  .card-icon { font-size: 2rem; margin-bottom: 16px; }
+  .card h3 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.05rem; margin-bottom: 8px; }
+  .card p { color: var(--muted); font-size: 13px; line-height: 1.6; }
+
+  /* TABS */
+  .tabs { display: flex; gap: 4px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 4px; margin-bottom: 24px; flex-wrap: wrap; }
+  .tab { padding: 10px 20px; border-radius: 9px; cursor: pointer; font-size: 13px; font-family: 'DM Mono', monospace; transition: all 0.2s; color: var(--muted); }
+  .tab.active { background: rgba(79,111,255,0.15); color: var(--accent); }
+  .tab:hover:not(.active) { color: var(--text); }
+
+  .tab-content { display: none; }
+  .tab-content.active { display: block; animation: fadeIn 0.3s ease; }
+
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* CODE BLOCK */
+  .code-block {
+    background: #080c18;
+    border: 1px solid rgba(99,120,255,0.2);
+    border-radius: 12px;
+    padding: 24px;
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    line-height: 1.8;
+    overflow-x: auto;
+    position: relative;
+  }
+
+  .code-block .comment { color: #4b5563; }
+  .code-block .keyword { color: var(--accent); }
+  .code-block .string { color: var(--accent2); }
+  .code-block .func { color: var(--accent3); }
+  .code-block .var { color: #f59e0b; }
+
+  /* METRICS TABLE */
+  .metric-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .metric-row:last-child { border-bottom: none; }
+  .metric-name { font-size: 14px; }
+  .metric-val {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--accent2);
+  }
+  .metric-change { font-family: 'DM Mono', monospace; font-size: 12px; color: var(--accent2); }
+
+  /* CALENDAR */
+  .calendar {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+  }
+  .cal-day {
+    aspect-ratio: 1;
+    border-radius: 8px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px;
+    font-family: 'DM Mono', monospace;
+    color: var(--muted);
+  }
+  .cal-day.pub { background: rgba(79,111,255,0.12); border-color: rgba(79,111,255,0.3); color: var(--accent); }
+  .cal-day.vid { background: rgba(0,229,180,0.08); border-color: rgba(0,229,180,0.2); color: var(--accent2); }
+  .cal-day.link { background: rgba(255,79,123,0.08); border-color: rgba(255,79,123,0.2); color: var(--accent3); }
+  .cal-day.header { background: transparent; border: none; font-size: 10px; letter-spacing: 1px; text-transform: uppercase; }
+
+  /* DIVIDER */
+  .divider { height: 1px; background: var(--border); margin: 0 24px; }
+
+  /* BIG STAT */
+  .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 20px; margin: 40px 0; }
+  .stat-box {
+    text-align: center;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px 20px;
+  }
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 3.5rem;
+    font-weight: 800;
+    line-height: 1;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .stat-label { color: var(--muted); font-size: 13px; margin-top: 8px; }
+
+  /* PROMPT CARD */
+  .prompt-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-bottom: 16px;
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.7;
+    font-style: italic;
+  }
+  .prompt-card .prompt-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--accent);
+    font-style: normal;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    display: block;
+  }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 60px 24px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+  }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: rgba(79,111,255,0.3); border-radius: 3px; }
+
+  /* MOBILE */
+  @media (max-width: 600px) {
+    .flow::before { left: 23px; }
+    .flow-num { width: 48px; height: 48px; border-radius: 12px; font-size: 11px; }
+    .calendar { grid-template-columns: repeat(7, 1fr); gap: 3px; }
+    .tabs { overflow-x: auto; flex-wrap: nowrap; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="tag">/ SEO × Claude Agent Architecture /</div>
+  <h1>
+    <span class="accent">AI-Native</span><br>
+    <span class="green">SEO Engine</span>
+  </h1>
+  <p class="hero-sub">One small team. Unfair competitive advantage. Built on Claude. Every gap identified, every content piece shipped, every page optimized — on autopilot.</p>
+  <nav class="nav-pills">
+    <a href="#architecture" class="nav-pill">01. Architecture</a>
+    <a href="#audit" class="nav-pill">02. Gap Audit</a>
+    <a href="#content" class="nav-pill">03. Content Engine</a>
+    <a href="#tech" class="nav-pill">04. LLM Strategy</a>
+    <a href="#ops" class="nav-pill">05. Daily Ops</a>
+    <a href="#prompts" class="nav-pill">06. Prompts</a>
+  </nav>
+  <div class="multiplier">20×</div>
+</div>
+
+<!-- WHY 20X -->
+<section>
+  <div class="section-label">The Premise</div>
+  <h2>Small team.<br>Massive output.</h2>
+  <p class="section-desc">Traditional SEO needs 10+ people: writers, analysts, technicians, link builders. The AI-native approach collapses this to 2–3 people operating agents that scale like a department.</p>
+  <div class="stat-grid">
+    <div class="stat-box">
+      <div class="stat-num">20×</div>
+      <div class="stat-label">Content velocity vs. traditional team</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num">3</div>
+      <div class="stat-label">People needed to run the full system</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num">∞</div>
+      <div class="stat-label">Competitor pages you can monitor daily</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num">24h</div>
+      <div class="stat-label">From keyword gap → published content</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ARCHITECTURE -->
+<section id="architecture">
+  <div class="section-label">01 / System Design</div>
+  <h2>Agent Architecture</h2>
+  <p class="section-desc">Five specialized sub-agents, each with a clear job, coordinated by an orchestrator Claude instance. Built with the Anthropic API.</p>
+
+  <div class="flow">
+    <div class="flow-item">
+      <div class="flow-num">🔍</div>
+      <div class="flow-content">
+        <h3>Audit Agent — Know Where You Stand</h3>
+        <p>Crawls your site + 3–5 competitors using SerpAPI + ScreamingFrog API. Extracts title tags, H1s, meta descriptions, page speed, schema markup, internal link structure, DA/PA, top-ranking keywords. Outputs a structured gap report.</p>
+        <div class="flow-tags">
+          <span class="chip chip-blue">SerpAPI</span>
+          <span class="chip chip-blue">DataForSEO</span>
+          <span class="chip chip-green">Claude Sonnet 4</span>
+          <span class="chip chip-red">Screaming Frog API</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="flow-item">
+      <div class="flow-num">🧩</div>
+      <div class="flow-content">
+        <h3>Gap Intelligence Agent — Find the Opportunity</h3>
+        <p>Takes audit data and uses Claude to reason over it: "Which keywords rank for competitors but not us? Which topic clusters are underserved? Where are we ranking 5–15 (low-hanging fruit)?" Produces a ranked opportunity list with effort vs. impact scores.</p>
+        <div class="flow-tags">
+          <span class="chip chip-blue">Keyword gap analysis</span>
+          <span class="chip chip-green">Topic clustering</span>
+          <span class="chip chip-blue">SERP feature gaps</span>
+          <span class="chip chip-red">Position 5–15 capture</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="flow-item">
+      <div class="flow-num">✍️</div>
+      <div class="flow-content">
+        <h3>Content Engine Agent — Ship at Scale</h3>
+        <p>Given a target keyword + SERP analysis, generates: outline → draft → internal link suggestions → meta tags → schema markup → social snippets. Human editor reviews in 15 mins. Published same day.</p>
+        <div class="flow-tags">
+          <span class="chip chip-green">Claude Opus 4 for drafts</span>
+          <span class="chip chip-blue">Sonnet for meta/schema</span>
+          <span class="chip chip-red">CMS API push</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="flow-item">
+      <div class="flow-num">📡</div>
+      <div class="flow-content">
+        <h3>Monitoring Agent — Never Go Blind</h3>
+        <p>Runs daily. Tracks: rank changes for 200+ keywords, competitor new content alerts, backlink gains/losses, Core Web Vitals regression, Google index status. Sends WhatsApp/Slack digest every morning.</p>
+        <div class="flow-tags">
+          <span class="chip chip-blue">GSC API</span>
+          <span class="chip chip-green">Ahrefs API</span>
+          <span class="chip chip-red">Webhook → Slack/WhatsApp</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="flow-item">
+      <div class="flow-num">🔗</div>
+      <div class="flow-content">
+        <h3>Link Intelligence Agent — Build Authority</h3>
+        <p>Identifies competitor backlinks, finds unlinked brand mentions, discovers broken link opportunities, generates personalized outreach emails via Claude. One person manages 50+ relationships simultaneously.</p>
+        <div class="flow-tags">
+          <span class="chip chip-blue">Ahrefs/Majestic</span>
+          <span class="chip chip-green">Claude for outreach copy</span>
+          <span class="chip chip-red">Hunter.io for emails</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- AUDIT -->
+<section id="audit">
+  <div class="section-label">02 / Gap Audit</div>
+  <h2>What to Audit.<br>How Agents Do It.</h2>
+
+  <div class="tabs" id="auditTabs">
+    <div class="tab active" onclick="switchTab('auditTabs', 'a-technical')">Technical</div>
+    <div class="tab" onclick="switchTab('auditTabs', 'a-content')">Content</div>
+    <div class="tab" onclick="switchTab('auditTabs', 'a-competitor')">Competitor</div>
+    <div class="tab" onclick="switchTab('auditTabs', 'a-llm')">LLM SEO</div>
+  </div>
+
+  <div id="a-technical" class="tab-content active">
+    <div class="grid-3">
+      <div class="card"><div class="card-icon">⚡</div><h3>Core Web Vitals</h3><p>LCP, INP, CLS tracked per URL. Agent flags regressions and generates Jira tickets automatically.</p></div>
+      <div class="card"><div class="card-icon">🏷️</div><h3>Meta Coverage</h3><p>Every page checked for missing/duplicate titles, meta descriptions. Claude rewrites them in bulk with brand voice.</p></div>
+      <div class="card"><div class="card-icon">🕸️</div><h3>Internal Links</h3><p>Orphan pages identified. Agent suggests 3 internal links per new article based on topic relevance.</p></div>
+      <div class="card"><div class="card-icon">📋</div><h3>Schema Markup</h3><p>FAQ, HowTo, Article, Product schemas auto-generated and injected. Rich snippet eligibility checked daily.</p></div>
+      <div class="card"><div class="card-icon">📱</div><h3>Mobile UX</h3><p>Tap targets, viewport, font-size audited. Claude writes implementation tickets from screenshot analysis.</p></div>
+      <div class="card"><div class="card-icon">🗺️</div><h3>Crawlability</h3><p>Sitemap freshness, robots.txt issues, redirect chains — all monitored and auto-reported.</p></div>
+    </div>
+  </div>
+
+  <div id="a-content" class="tab-content">
+    <div class="grid-2">
+      <div class="card">
+        <h3>🎯 Topic Cluster Gaps</h3>
+        <p>Claude maps your existing content into pillar/cluster structure. Identifies missing spoke pages. Healthcare example: "Apollo ranks for 'blood test' but not for '10 tests before age 40', '40-year-old checkup', 'pre-diabetic blood markers'."</p>
+      </div>
+      <div class="card">
+        <h3>📊 Content Quality Score</h3>
+        <p>Agent scores each page: word count vs. SERP average, E-E-A-T signals, first-hand experience signals, author credibility, freshness. Prioritizes rewrites by traffic potential.</p>
+      </div>
+      <div class="card">
+        <h3>🔑 Keyword Cannibalization</h3>
+        <p>Multiple pages competing for same keyword? Agent identifies, recommends consolidation or canonicalization strategy, and executes redirects via CMS API.</p>
+      </div>
+      <div class="card">
+        <h3>📅 Content Freshness</h3>
+        <p>Pages ranking for "best [X] 2023" automatically flagged for update. Agent refreshes stats, dates, and data points — human approves in 5 mins.</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="a-competitor" class="tab-content">
+    <div class="card" style="margin-bottom:16px;">
+      <h3>🏁 Competitor Monitoring Stack</h3>
+      <p style="margin-bottom:16px;">For Apollo 247, this would track: Practo, 1mg, PharmEasy, Netmeds, Tata 1mg. Agent runs every 24 hours.</p>
+      <div class="flow-tags" style="margin-bottom:20px;">
+        <span class="chip chip-blue">New pages published</span>
+        <span class="chip chip-blue">Keyword rank changes</span>
+        <span class="chip chip-green">Backlinks acquired</span>
+        <span class="chip chip-green">Content updated</span>
+        <span class="chip chip-red">Schema added</span>
+        <span class="chip chip-red">Meta changes</span>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h3>📈 Share of Voice</h3>
+        <p>Tracks % of total keyword impressions you own vs. each competitor across: diagnostics, pharmacy, consultations, wellness. Monthly trend graph auto-generated.</p>
+      </div>
+      <div class="card">
+        <h3>🚀 Content Velocity Tracking</h3>
+        <p>Agent counts competitor new pages per week. If 1mg publishes 50 blog posts/week, your agent ensures you're matching or exceeding on high-priority clusters.</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="a-llm" class="tab-content">
+    <div class="card" style="margin-bottom:16px; border-color: rgba(0,229,180,0.3);">
+      <h3>🤖 LLM SEO — The New Frontier</h3>
+      <p>Search is changing. ChatGPT, Gemini, Perplexity answer health questions directly. You need to be the source these LLMs cite. This is "GEO" — Generative Engine Optimization.</p>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h3>💬 LLM Citation Audit</h3>
+        <p>Agent queries ChatGPT + Perplexity with 100 health questions. Tracks which brands appear in AI answers. If Apollo isn't mentioned for "best lab test for diabetes in India", that's a gap.</p>
+      </div>
+      <div class="card">
+        <h3>📚 Authority Content for LLMs</h3>
+        <p>LLMs prefer: structured data, clear definitions, FAQ sections, cited statistics, authoritative authorship. Agent optimizes existing content and templates new content for LLM citation probability.</p>
+      </div>
+      <div class="card">
+        <h3>🔖 Schema for AI</h3>
+        <p>Speakable schema, FAQ schema, MedicalCondition schema — structured data that makes content parseable by AI engines. Agent applies these at scale.</p>
+      </div>
+      <div class="card">
+        <h3>🌐 Entity Building</h3>
+        <p>Google Knowledge Graph + Wikidata + Wikipedia presence signals authority to both traditional and LLM-powered search. Agent monitors entity coverage gaps.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONTENT ENGINE -->
+<section id="content">
+  <div class="section-label">03 / Content Engine</div>
+  <h2>Publish at<br>Inhuman Scale.</h2>
+  <p class="section-desc">The content engine turns a keyword + SERP analysis into a publish-ready article in under 2 hours. Human effort: 15–30 min review.</p>
+
+  <div class="tabs" id="contentTabs">
+    <div class="tab active" onclick="switchTab('contentTabs', 'c-flow')">Content Flow</div>
+    <div class="tab" onclick="switchTab('contentTabs', 'c-types')">Content Types</div>
+    <div class="tab" onclick="switchTab('contentTabs', 'c-calendar')">Calendar</div>
+  </div>
+
+  <div id="c-flow" class="tab-content active">
+    <div class="code-block">
+<span class="comment"># SEO Content Pipeline — Claude Agent</span>
+
+<span class="keyword">STEP 1</span> → <span class="func">keyword_research</span>(seed_keyword)
+  <span class="comment">  # DataForSEO: volume, difficulty, SERP features, PAA questions</span>
+  <span class="comment">  # Output: target keyword + 8-12 LSI keywords + 5 PAA questions</span>
+
+<span class="keyword">STEP 2</span> → <span class="func">serp_analysis</span>(target_keyword)
+  <span class="comment">  # Fetch top 10 results: word count, headings, schema, media</span>
+  <span class="comment">  # Claude: "What would make this 10x better than #1?"</span>
+
+<span class="keyword">STEP 3</span> → <span class="func">outline_generation</span>(serp_data, keyword_data)
+  <span class="comment">  # Claude creates: H1, H2s, H3s, FAQ section, key data points</span>
+  <span class="comment">  # Includes internal linking map to 3 existing pages</span>
+
+<span class="keyword">STEP 4</span> → <span class="func">draft_content</span>(outline, brand_voice_prompt)
+  <span class="comment">  # Claude Opus: writes full article with E-E-A-T signals</span>
+  <span class="comment">  # Auto-injects: statistics, citations, expert quotes</span>
+
+<span class="keyword">STEP 5</span> → <span class="func">meta_generation</span>(article_content)
+  <span class="comment">  # Title tag (60 chars), meta description (155 chars)</span>
+  <span class="comment">  # OG tags, schema markup (Article/FAQPage/HowTo)</span>
+
+<span class="keyword">STEP 6</span> → <span class="func">human_review</span>()
+  <span class="comment">  # Editor sees: draft + checklist + suggested images</span>
+  <span class="comment">  # Avg review time: 15-20 minutes</span>
+
+<span class="keyword">STEP 7</span> → <span class="func">cms_publish</span>(approved_content)
+  <span class="comment">  # Push to CMS via API. Schedule or publish immediately.</span>
+  <span class="comment">  # Ping sitemap. Notify monitoring agent.</span>
+    </div>
+  </div>
+
+  <div id="c-types" class="tab-content">
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-icon">📝</div>
+        <h3>Long-form Articles (2000–4000w)</h3>
+        <p>Pillar content, comprehensive guides, condition explainers. Targets high-volume head terms. Agent produces 2–3/week. Example: "Complete Guide to Diabetes Blood Tests in India"</p>
+        <div class="flow-tags" style="margin-top:12px;"><span class="chip chip-blue">Volume: 2–3/week</span><span class="chip chip-green">Time: ~2 hrs</span></div>
+      </div>
+      <div class="card">
+        <div class="card-icon">🎯</div>
+        <h3>Intent-Specific Landing Pages</h3>
+        <p>Programmatic pages for city+service combos, test+condition combos. "Blood test for kidney disease in Mumbai", "Thyroid test home collection Bangalore." Agent generates 50–100/month.</p>
+        <div class="flow-tags" style="margin-top:12px;"><span class="chip chip-blue">Volume: 50–100/mo</span><span class="chip chip-green">Time: 20 mins each</span></div>
+      </div>
+      <div class="card">
+        <div class="card-icon">❓</div>
+        <h3>FAQ + PAA Content</h3>
+        <p>"People Also Ask" content earns featured snippets. Agent monitors PAA boxes for target keywords, generates short-form Q&A pages. High leverage, low effort.</p>
+        <div class="flow-tags" style="margin-top:12px;"><span class="chip chip-blue">Volume: 10–15/week</span><span class="chip chip-red">Featured snippet target</span></div>
+      </div>
+      <div class="card">
+        <div class="card-icon">🎥</div>
+        <h3>Video SEO (YouTube + Website)</h3>
+        <p>Agent generates: video script, title, description, tags, chapters, thumbnail copy. Human records 5-min explainer. Agent edits transcript into blog post for dual indexing.</p>
+        <div class="flow-tags" style="margin-top:12px;"><span class="chip chip-blue">Volume: 2–3/week</span><span class="chip chip-green">2× content from 1 asset</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="c-calendar" class="tab-content">
+    <p style="color:var(--muted); margin-bottom:20px; font-size:13px;">Sample weekly content calendar — auto-generated by agent each Monday based on gap priority queue.</p>
+    <div class="calendar">
+      <div class="cal-day header">MON</div>
+      <div class="cal-day header">TUE</div>
+      <div class="cal-day header">WED</div>
+      <div class="cal-day header">THU</div>
+      <div class="cal-day header">FRI</div>
+      <div class="cal-day header">SAT</div>
+      <div class="cal-day header">SUN</div>
+
+      <div class="cal-day pub">📝 Pillar</div>
+      <div class="cal-day">—</div>
+      <div class="cal-day vid">🎥 Video</div>
+      <div class="cal-day pub">📝 Guide</div>
+      <div class="cal-day link">🔗 Outreach</div>
+      <div class="cal-day">—</div>
+      <div class="cal-day">—</div>
+
+      <div class="cal-day pub">📝 FAQ ×5</div>
+      <div class="cal-day link">🔗 PR pitch</div>
+      <div class="cal-day pub">📝 City Page</div>
+      <div class="cal-day vid">🎥 Short</div>
+      <div class="cal-day pub">📝 Pillar</div>
+      <div class="cal-day">—</div>
+      <div class="cal-day">—</div>
+
+      <div class="cal-day link">🔗 Outreach</div>
+      <div class="cal-day pub">📝 City ×10</div>
+      <div class="cal-day vid">🎥 Video</div>
+      <div class="cal-day pub">📝 Guide</div>
+      <div class="cal-day pub">📝 FAQ ×5</div>
+      <div class="cal-day">—</div>
+      <div class="cal-day">—</div>
+    </div>
+    <div class="flow-tags" style="margin-top:16px;">
+      <span class="chip chip-blue">📝 Published article</span>
+      <span class="chip chip-green">🎥 Video content</span>
+      <span class="chip chip-red">🔗 Link building</span>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- LLM STRATEGY -->
+<section id="tech">
+  <div class="section-label">04 / New Tech Advantage</div>
+  <h2>How LLMs Change<br>the SEO Game.</h2>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-icon">🔮</div>
+      <h3>Predictive Content Strategy</h3>
+      <p>Claude analyzes search trend data + competitor velocity + seasonal patterns to predict which keywords will spike in the next 90 days. Publish before the wave, not after.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🧬</div>
+      <h3>Semantic Depth at Scale</h3>
+      <p>Traditional SEO: stuff keywords. LLM SEO: cover topics comprehensively. Claude ensures every article covers all semantic variations Google's NLP model expects. No more "almost-ranked" pages.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🎭</div>
+      <h3>Personalized Tone Matching</h3>
+      <p>Same article, different tone: medical professional vs. anxious patient vs. caregiver. One content asset → 3 landing pages targeting different intent signals. 3× the ranking opportunities.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🔄</div>
+      <h3>Auto-Updating Content</h3>
+      <p>Agent monitors if a ranking article cites 2022 statistics. Automatically pulls fresh data from PubMed, WHO, ICMR APIs. Rewrites the stat. Republishes. Freshness signals maintained.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🏗️</div>
+      <h3>Programmatic at Scale</h3>
+      <p>Template + data = 10,000 unique, high-quality pages. City × Test × Condition matrices. Claude ensures each page reads naturally, not like spam. 1mg does this. Apollo can do it better.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🎪</div>
+      <h3>Multimodal Content</h3>
+      <p>Claude Vision analyzes competitor infographics. Agent generates briefs for designers. Script generation for YouTube. Podcast show notes. One prompt chain → 5 content formats.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- DAILY OPS -->
+<section id="ops">
+  <div class="section-label">05 / Daily Operations</div>
+  <h2>What the Agent<br>Does Every Day.</h2>
+
+  <div class="grid-2" style="margin-bottom: 40px;">
+    <div class="card" style="border-color: rgba(0,229,180,0.2);">
+      <h3>🌅 Morning Digest (7 AM)</h3>
+      <p style="margin-bottom:12px;">Agent sends WhatsApp/Slack report:</p>
+      <div class="metric-row"><span class="metric-name">Rank changes (↑↓)</span><span class="metric-change">auto-pulled</span></div>
+      <div class="metric-row"><span class="metric-name">Competitor new content</span><span class="metric-change">auto-pulled</span></div>
+      <div class="metric-row"><span class="metric-name">GSC impressions delta</span><span class="metric-change">auto-pulled</span></div>
+      <div class="metric-row"><span class="metric-name">Core Web Vitals alerts</span><span class="metric-change">auto-pulled</span></div>
+      <div class="metric-row"><span class="metric-name">Today's publish queue</span><span class="metric-change">2-3 articles</span></div>
+    </div>
+    <div class="card" style="border-color: rgba(255,79,123,0.2);">
+      <h3>🌆 Evening Harvest (6 PM)</h3>
+      <p style="margin-bottom:12px;">Agent queues tomorrow's work:</p>
+      <div class="metric-row"><span class="metric-name">Articles drafted</span><span class="metric-change">2-3 ready</span></div>
+      <div class="metric-row"><span class="metric-name">Meta tags optimized</span><span class="metric-change">batch run</span></div>
+      <div class="metric-row"><span class="metric-name">Outreach emails written</span><span class="metric-change">10-15/day</span></div>
+      <div class="metric-row"><span class="metric-name">Keyword gaps identified</span><span class="metric-change">5-10 new</span></div>
+      <div class="metric-row"><span class="metric-name">Internal links suggested</span><span class="metric-change">all new pages</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>👥 Team Structure for 20× Output</h3>
+    <p style="margin-bottom: 20px; color: var(--muted);">Three people. Full SEO department output.</p>
+    <div class="grid-3">
+      <div style="padding: 20px; background: var(--surface2); border-radius: 12px; border: 1px solid var(--border);">
+        <div style="font-family:'Syne',sans-serif; font-weight:700; margin-bottom:8px;">🧠 SEO Strategist</div>
+        <div style="font-size:13px; color:var(--muted);">Sets priorities. Reviews agent output. Manages stakeholders. Makes calls agents can't.</div>
+      </div>
+      <div style="padding: 20px; background: var(--surface2); border-radius: 12px; border: 1px solid var(--border);">
+        <div style="font-family:'Syne',sans-serif; font-weight:700; margin-bottom:8px;">✍️ Content Editor</div>
+        <div style="font-size:13px; color:var(--muted);">Reviews AI drafts. Adds brand voice nuance. Approves publish. 15 min/article, not 4 hours.</div>
+      </div>
+      <div style="padding: 20px; background: var(--surface2); border-radius: 12px; border: 1px solid var(--border);">
+        <div style="font-family:'Syne',sans-serif; font-weight:700; margin-bottom:8px;">⚙️ Technical PM</div>
+        <div style="font-size:13px; color:var(--muted);">Manages agent pipeline. Handles API integrations. Reviews technical audit tickets.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PROMPTS -->
+<section id="prompts">
+  <div class="section-label">06 / Claude Prompts</div>
+  <h2>Copy-Paste<br>Starting Prompts.</h2>
+  <p class="section-desc">Battle-tested prompts for each agent module. Customize for your brand, vertical, and voice.</p>
+
+  <div class="prompt-card">
+    <span class="prompt-label">// Audit Agent — Gap Analysis</span>
+    You are an expert SEO analyst. Given the following data from my site and 3 competitors — [PASTE DATA] — identify: (1) Keywords competitors rank for in positions 1-10 that I do not appear for at all. (2) Topics where competitors have 3+ pages but I have fewer than 2. (3) SERP features (featured snippets, PAA, image packs) competitors own that I'm missing. (4) Pages I rank 5-15 for that are quick wins with content improvements. Output a prioritized table: opportunity, estimated monthly traffic, competitor owning it, effort score 1-5, recommended action.
+  </div>
+
+  <div class="prompt-card">
+    <span class="prompt-label">// Content Engine — Article Draft</span>
+    You are a senior healthcare content writer for [BRAND], India's leading health platform. Write a comprehensive article targeting the keyword "[TARGET KEYWORD]" (monthly volume: X, difficulty: Y). The article must: surpass the average word count of top 3 results ([AVG WORDS] words), include all these LSI keywords naturally: [LIST], answer these PAA questions in dedicated H2 sections: [LIST], cite 2-3 authoritative sources (ICMR, WHO, PubMed), include a summary table, include an FAQ section with 5 Q&As for schema markup, use a warm but medically authoritative tone suitable for Indian patients, and have clear CTA to [ACTION]. Output the full article with H1, H2, H3 structure indicated.
+  </div>
+
+  <div class="prompt-card">
+    <span class="prompt-label">// Meta Generator — Bulk Optimization</span>
+    For each page URL below, generate an SEO-optimized title tag (max 60 chars, include primary keyword near the start, compelling click hook) and meta description (max 155 chars, include primary + secondary keyword, value proposition, call to action). Brand: [BRAND]. Voice: trustworthy, warm, medical. Pages: [LIST OF PAGE URL + PAGE TITLE + PRIMARY KEYWORD].
+  </div>
+
+  <div class="prompt-card">
+    <span class="prompt-label">// Competitor Monitor — Intelligence Brief</span>
+    You are an SEO intelligence analyst. Here are the last 7 days of changes from our competitor [COMPETITOR]: new pages: [LIST], keyword rank changes: [DATA], new backlinks: [DATA]. Analyze: (1) What strategic moves are they making? (2) Which of their new pages should we respond to and how? (3) What content gaps did they just close? (4) What should our SEO team prioritize this week in response? Output a 1-page brief suitable for a weekly team standup.
+  </div>
+
+  <div class="prompt-card">
+    <span class="prompt-label">// LLM Citation Audit — GEO Check</span>
+    You are testing how well [BRAND] appears in AI-generated search answers. I will give you 20 health questions Indian patients commonly ask. For each question, simulate how ChatGPT or Perplexity would likely answer it based on available web content. Identify: (1) Would [BRAND] be mentioned? (2) Would a competitor be mentioned instead? (3) What content changes or new content would make [BRAND] the cited source? Questions: [LIST]. Output recommendations to improve our "Generative Engine Optimization" (GEO) score.
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PAGE STRUCTURE -->
+<section>
+  <div class="section-label">07 / Page Structure</div>
+  <h2>The Perfect<br>SEO Page.</h2>
+  <div class="grid-2">
+    <div class="card">
+      <h3>📐 Above-the-Fold Structure</h3>
+      <p>H1 with primary keyword in first 3 words. Subheading addressing search intent. Trust signals (doctor-reviewed badge, last updated date, reading time). Featured image with descriptive alt text. Table of contents for long articles. First paragraph answers the query directly — Google uses this for featured snippets.</p>
+    </div>
+    <div class="card">
+      <h3>🗂️ Content Architecture</h3>
+      <p>H2s target secondary keywords. H3s answer PAA questions. Include: summary tables, numbered lists for processes, comparison tables where relevant. Expert quote or byline for E-E-A-T. Sources cited inline. Related tests/products CTA mid-article. Internal links to 3+ related pages with descriptive anchor text.</p>
+    </div>
+    <div class="card">
+      <h3>🏷️ Technical On-Page</h3>
+      <p>Title tag: Primary keyword | Brand (under 60 chars). Meta: value prop + keyword + CTA (under 155 chars). Canonical tag. OG/Twitter cards. Schema: Article + FAQPage + BreadcrumbList. Image alt texts all descriptive. No keyword stuffing — semantic density measured, not keyword count.</p>
+    </div>
+    <div class="card">
+      <h3>🔄 Conversion Layer</h3>
+      <p>SEO traffic is useless without conversion. Agent adds: sticky CTA bar on scroll (book test / order medicine). Exit-intent popup with relevant offer. Related article carousel. Symptom checker / quiz widget. WhatsApp chat for health queries. Every organic visit monetized — not just counted.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- TOOLSTACK -->
+<section>
+  <div class="section-label">08 / Tool Stack</div>
+  <h2>Everything you<br>need to build this.</h2>
+  <div class="grid-3">
+    <div class="card"><div class="card-icon">🧠</div><h3>Claude API</h3><p>Anthropic. Core reasoning, writing, analysis. Use Opus 4 for drafts, Sonnet 4 for classification + meta. Haiku for bulk/fast tasks.</p></div>
+    <div class="card"><div class="card-icon">📊</div><h3>DataForSEO</h3><p>Keyword data, SERP results, competitor rankings. Best price-to-data ratio for volume. ~$50/mo to start.</p></div>
+    <div class="card"><div class="card-icon">🔗</div><h3>Ahrefs API</h3><p>Backlink data, site explorer, keyword explorer. Premium but essential for link intelligence agent.</p></div>
+    <div class="card"><div class="card-icon">🔍</div><h3>Google Search Console API</h3><p>Free. Your own ranking data, impression trends, CTR optimization data. Essential. Connect day 1.</p></div>
+    <div class="card"><div class="card-icon">🕷️</div><h3>Screaming Frog API</h3><p>Technical crawl data. Or use open-source alternatives like SiteOne Crawler for budget setups.</p></div>
+    <div class="card"><div class="card-icon">⚙️</div><h3>n8n / Make</h3><p>Workflow automation glue. Connects APIs, schedules agent runs, sends Slack/WhatsApp digests. Low-code.</p></div>
+    <div class="card"><div class="card-icon">💾</div><h3>Supabase / PostgreSQL</h3><p>Store keyword rankings, content queue, competitor data, audit history. Simple, scalable, cheap.</p></div>
+    <div class="card"><div class="card-icon">📬</div><h3>Hunter.io + Clay</h3><p>Link building: find journalist/blogger emails. Clay enriches contact data for personalized outreach.</p></div>
+    <div class="card"><div class="card-icon">🎬</div><h3>ElevenLabs + HeyGen</h3><p>Turn articles into video/audio content automatically. Doctor-avatar video explainers at scale. 2× content velocity.</p></div>
+  </div>
+</section>
+
+<footer>
+  <div style="font-size:2rem; margin-bottom:16px;">⚡</div>
+  <div>SEO AGENT × CLAUDE API</div>
+  <div style="margin-top:8px; opacity:0.4;">Small team. Massive moat. Built with Anthropic Claude.</div>
+</footer>
+
+<script>
+  function switchTab(groupId, targetId) {
+    const group = document.getElementById(groupId);
+    const tabs = group.querySelectorAll('.tab');
+    const contents = group.nextElementSibling ? group.parentElement.querySelectorAll('.tab-content') : document.querySelectorAll(`#${groupId} ~ .tab-content`);
+
+    // find all siblings
+    let el = group.nextElementSibling;
+    const allContents = [];
+    while (el && el.classList.contains('tab-content')) {
+      allContents.push(el);
+      el = el.nextElementSibling;
+    }
+
+    tabs.forEach(t => t.classList.remove('active'));
+    allContents.forEach(c => c.classList.remove('active'));
+
+    // activate tab
+    tabs.forEach(t => {
+      if (t.getAttribute('onclick') && t.getAttribute('onclick').includes(targetId)) {
+        t.classList.add('active');
+      }
+    });
+
+    const target = document.getElementById(targetId);
+    if (target) target.classList.add('active');
+  }
+
+  // Subtle parallax on hero multiplier
+  document.addEventListener('mousemove', (e) => {
+    const m = document.querySelector('.multiplier');
+    if (!m) return;
+    const x = (e.clientX / window.innerWidth - 0.5) * 20;
+    const y = (e.clientY / window.innerHeight - 0.5) * 20;
+    m.style.transform = `translate(${x}px, ${y}px)`;
+  });
+
+  // Animate flow items on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.flow-item, .card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'all 0.5s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
